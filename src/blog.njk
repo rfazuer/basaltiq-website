@@ -1,0 +1,9 @@
+---
+layout: base.njk
+title: Blog
+description: Practical writing on generative AI for small and mid-sized businesses, by Ryan Frazier.
+permalink: /blog/
+---
+<div class="wrap list"><h1>Blog</h1>
+{% for p in collections.posts | reverse %}<article><a href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.data.image }}" alt="" width="1024" height="1024"{% if not loop.first %} loading="lazy"{% endif %}></a><div><p class="meta">{{ p.date | longDate }}</p><h2><a href="{{ p.url }}">{{ p.data.title }}</a></h2><p>{{ p.data.description }}</p></div></article>
+{% endfor %}</div>

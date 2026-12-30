@@ -1,0 +1,17 @@
+---
+layout: base.njk
+description: Expert-led coaching and interactive workshops that help business leaders understand and apply AI tools.
+---
+<section class="hero"><div class="wrap"><h1>Empowering Business Leaders to Succeed With AI</h1>
+<p>AI doesn’t have to be overwhelming. Through expert-led coaching and interactive workshops, we help business leaders understand and apply AI tools to streamline operations, improve decision-making, and stay ahead.</p>
+<a class="btn" href="/blog/">Read the blog</a> <a class="btn ghost" href="/services/">Begin your AI journey</a></div></section>
+<section class="band"><div class="wrap"><h2>From the blog</h2><div class="cards">
+{% for p in collections.posts | reverse | head(3) %}<a class="card" href="{{ p.url }}"><img src="{{ p.data.image }}" alt="" width="1024" height="1024" loading="lazy"><p class="meta">{{ p.date | longDate }}</p><h3>{{ p.data.title }}</h3></a>{% endfor %}
+</div><p><a href="/blog/">All posts</a></p></div></section>
+<section class="band grey"><div class="wrap"><h2>Our Services</h2><p class="lead">AI Training, Coaching, and Consulting for Small and Mid-Sized Business Leaders</p><div class="cards">
+<div><h3>Workshops &amp; Training</h3><p>Our interactive workshops help business leaders <strong>understand and apply AI tools</strong> to streamline operations, automate tasks, and improve decision-making—no technical background required.</p><a href="/workshops/">Learn more<span class="vh"> about workshops</span></a></div>
+<div><h3>Executive &amp; Team Coaching</h3><p>Through <strong>one-on-one and team coaching</strong>, we guide executives in leveraging AI to <strong>enhance leadership, boost productivity, and drive innovation</strong>, ensuring a smooth and strategic adoption process.</p><a href="/coaching/">Learn more<span class="vh"> about coaching</span></a></div>
+<div><h3>AI Strategy Consulting</h3><p>We help businesses identify <strong>high-value AI opportunities</strong>, create an adoption strategy for your organization, and implement AI solutions that <strong>enhance efficiency and competitiveness</strong>.</p><a href="/consulting/">Learn more<span class="vh"> about consulting</span></a></div>
+</div></div></section>
+<section class="band"><div class="wrap split"><img src="/assets/img/ryan-frazier.webp" width="400" height="400" alt="Portrait of Ryan Frazier" loading="lazy"><div><h2>About Us</h2><p>Basaltiq is led by <strong>Ryan Frazier</strong>, a seasoned technology leader with <strong>20+ years of experience</strong> helping organizations navigate and gain value from digital transformation. He has worked with leading experts and knows how to <strong>make AI practical, actionable, and accessible for small and mid-sized business leaders.</strong></p><a href="/about/">Learn more<span class="vh"> about Basaltiq</span></a></div></div></section>
+{% include "consult.njk" %}

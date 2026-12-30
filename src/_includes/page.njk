@@ -1,0 +1,7 @@
+---
+layout: base.njk
+---
+{% if page.url == '/about/' %}<img class="banner" src="{{ hero }}" alt="">{% endif %}
+<div class="wrap page{{ ' with-side' if hero }}"><div class="prose">{{ content | safe }}</div>
+{% if page.url == '/about/' %}<aside><img src="/assets/img/ryan-frazier.webp" width="400" height="400" alt="Portrait of Ryan Frazier"></aside>{% elif hero %}<aside><img src="{{ hero }}" alt=""></aside>{% endif %}</div>
+{% if page.url != '/contact/' and page.url != '/free-consult/' and page.url != '/appointments/' %}{% include "consult.njk" %}{% endif %}

@@ -1,0 +1,10 @@
+---
+layout: base.njk
+---
+<article class="wrap post">
+<p class="meta"><time datetime="{{ page.date | iso }}">{{ page.date | longDate }}</time> · {{ site.author }}</p>
+<h1>{{ title }}</h1>
+<div class="prose">{{ content | safe }}</div>
+{% set newer = collections.posts | getNextCollectionItem %}{% set older = collections.posts | getPreviousCollectionItem %}
+<nav class="more" aria-label="More posts">{% if older %}<a href="{{ older.url }}"><span>Older</span>{{ older.data.title }}</a>{% endif %}{% if newer %}<a class="next" href="{{ newer.url }}"><span>Newer</span>{{ newer.data.title }}</a>{% endif %}</nav>
+</article>

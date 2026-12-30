@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set fullTitle = (title + " — " + site.name) if title else (site.name + " — " + site.tagline) %}
+<title>{{ fullTitle }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url | canonicalPath }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ title or fullTitle }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url | canonicalPath }}">
+<meta property="og:type" content="{{ 'article' if isPost else 'website' }}">
+<meta property="og:image" content="{{ site.url }}{{ image | shareImage }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" title="{{ site.name }} blog" href="/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+{% if isPost %}<script type="application/ld+json">{{ { "@context":"https://schema.org","@type":"BlogPosting","headline":title,"datePublished":page.date | iso,"author":{"@type":"Person","name":site.author},"image":site.url + (image | shareImage),"mainEntityOfPage":site.url + (page.url | canonicalPath) } | dump | safe }}</script>{% endif %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><img src="/assets/img/logo.webp" width="598" height="175" alt="Basaltiq Consulting home"></a>
+<nav aria-label="Main">
+{% for n in [["Services","/services/"],["About","/about/"],["Blog","/blog/"],["Contact","/contact/"]] %}<a href="{{ n[1] }}"{% if page.url.startsWith(n[1]) %} aria-current="{{ 'page' if page.url == n[1] else 'true' }}"{% endif %}>{{ n[0] }}</a>
+{% endfor %}<a class="btn" href="{{ site.bookingUrl or '/free-consult/' }}">Free consultation</a>
+</nav></div></header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer><div class="wrap">
+<div><h2>Keep learning</h2><p>New posts on putting AI to practical use in a small or mid-sized business.</p></div>
+<ul><li><a href="{{ site.linkedin }}">Follow on LinkedIn</a></li><li><a href="/feed.xml">Subscribe by RSS</a></li><li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li></ul>
+<p class="fine">© {{ site.name }}</p>
+</div></footer>
+<script>if(/(^|\.)basaltiq\.com$/.test(location.hostname)){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={{ site.analyticsId }}';document.head.append(s);window.dataLayer=[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ site.analyticsId }}')}</script>
+</body>
+</html>
